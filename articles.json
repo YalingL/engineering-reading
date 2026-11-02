@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-11-01",
+      "label": "November 1, 2026",
+      "articles": [
+        {
+          "company": "Cloudflare",
+          "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang",
+          "url": "https://blog.cloudflare.com/kv-cache-exposure-remediation/",
+          "readingTime": "16 min read",
+          "tags": [
+            "ai-infrastructure",
+            "llm-inference",
+            "distributed-systems",
+            "security"
+          ],
+          "summary": "Cloudflare investigates a production cross-tenant data exposure affecting 155 GLM-5.3 responses. Its advertised 1,048,576-token context exceeded the prefill KV pool's 681,280-token capacity; a rejected request still crossed the SGLang prefill/decode handoff, so decode attended to stale pages belonging to previous requests. The post traces the failure through disaggregated RDMA KV transfers, explains configuration and engine fixes, and describes ownership checks, deferred release, and integrity verification.",
+          "whyRead": "Build the intuition that failure paths are part of a distributed protocol: one node's rejection must become a system-wide terminal state, not a successful handoff. Learn to state and enforce invariants at resource boundaries (context length versus KV capacity, transferred versus reserved pages, ownership and lifetime) rather than trusting HTTP success or happy-path tests. It is a concrete example of how memory-reuse optimizations create correctness and tenant-isolation obligations."
+        },
+        {
+          "company": "Meta Engineering",
+          "title": "Catching Bugs Before They Land: JiTTesting’s Human-on-the-Loop Approach at Full Scale",
+          "url": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
+          "readingTime": "10 min read",
+          "tags": [
+            "ai-engineering",
+            "software-testing",
+            "mutation-testing",
+            "correctness"
+          ],
+          "summary": "Meta describes a production LLM-assisted test-generation system that turns suspected regressions into executable evidence. Two workflows—intent-aware risk inference and 'dodgy diff' mutation-based testing—generate candidate failing tests for risky code changes. A multi-model judge ensemble, deterministic rule-based checks, and selective human oversight filter false positives. Meta reports 74 serious privacy bugs caught before landing in H1 2026 and a 60% true-positive rate among engineer-reported findings.",
+          "whyRead": "Learn to use a probabilistic model to propose hypotheses while relying on deterministic execution to test them. The reusable pattern is a layered verification pipeline: risk-based targeting, independent test generation strategies, executable checks, calibrated filtering, and human-on-the-loop escalation. Think explicitly about precision versus recall, compute budget versus engineer attention, and how to prevent an AI reviewer from becoming an untrusted alert firehose."
+        }
+      ]
+    },
+    {
       "id": "2026-10-25",
       "label": "October 25, 2026",
       "articles": [
