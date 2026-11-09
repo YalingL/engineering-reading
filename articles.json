@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-11-08",
+      "label": "November 8, 2026",
+      "articles": [
+        {
+          "company": "Uber Engineering",
+          "title": "Securing AI Agents: Lessons From Real-World Deployment",
+          "url": "https://www.uber.com/gb/en/blog/securing-ai-agents/",
+          "readingTime": "17 min read",
+          "tags": [
+            "ai-agents",
+            "security",
+            "policy-enforcement",
+            "production-engineering"
+          ],
+          "summary": "Uber describes a production defense-in-depth framework for agents that can act through tools: an agent registry defines personas, intents and constraints; runtime policy decision and enforcement points evaluate whether an action is appropriate in session context, beyond ordinary identity and resource authorization. Prompt provenance and evidence chaining connect actions to user intent, while shadow-mode deployment, traffic replay, per-agent calibration and smaller specialized guard models address false blocks, latency, and operational adoption.",
+          "whyRead": "Learn the difference between permission to call a tool and justification for a particular action. Reuse the policy administration/decision/enforcement split to place behavioral checks at action boundaries, and treat prompt provenance as an auditable causal chain. The production trade-off is not simply security versus speed: false denials, false allows, inference cost and developer bypass risk must all be measured and calibrated per workload."
+        },
+        {
+          "company": "USENIX OSDI 2026",
+          "title": "OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving (Operational Systems)",
+          "url": "https://www.usenix.org/conference/osdi26/presentation/yao",
+          "readingTime": "30 min read",
+          "tags": [
+            "ai-infrastructure",
+            "llm-serving",
+            "distributed-systems",
+            "scheduling"
+          ],
+          "summary": "OpenTela turns fragmented HPC allocations across institutions into an interactive LLM serving platform without requiring root access or cluster reconfiguration. Its user-space overlay combines CRDT-based gossip service discovery, a common API across Slurm-like resource managers and inference engines, and heterogeneity-aware scheduling. The operational deployment spans 22 months, 13 million requests, 15 billion tokens and 142 models.",
+          "whyRead": "Build the intuition that a missing control plane can be supplied as an overlay instead of rebuilding underlying infrastructure. Understand when eventual-consistency gossip is sufficient for discovery, how transient resource allocations reshape health and routing, and why heterogeneous capacity requires placement policies rather than uniform load balancing. Contrast the operational simplicity of user-space federation with its consistency, failure detection and scheduling trade-offs."
+        }
+      ]
+    },
+    {
       "id": "2026-11-01",
       "label": "November 1, 2026",
       "articles": [
