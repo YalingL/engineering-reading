@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-11-15",
+      "label": "November 15, 2026",
+      "articles": [
+        {
+          "company": "Anthropic Engineering",
+          "title": "The components of agent memory",
+          "url": "https://www.anthropic.com/research/components-of-agent-memory",
+          "readingTime": "18 min read",
+          "tags": [
+            "ai-agents",
+            "agent-memory",
+            "context-engineering",
+            "correctness"
+          ],
+          "summary": "Anthropic studies what long-running agents should preserve across sessions and how to avoid accumulating stale or unverified notes. Persistent memory files support a learning loop: agents test hypotheses, distinguish verified rules from guesses, and later consolidate or correct memories against original transcripts through an offline 'dreaming' pass. Experiments contrast indiscriminate event logging with compact goal-, plan-, and rule-oriented notes.",
+          "whyRead": "Build the intuition that memory is a lossy, forward-looking cache of useful knowledge, not an append-only transcript. Separate observations, hypotheses and verified rules; design provenance and periodic reconciliation to prevent stale notes from compounding errors. Compare fixed memory-writing heuristics with model-driven salience selection, and ask when consolidation cost is justified by long-horizon task reuse."
+        },
+        {
+          "company": "Meta Engineering",
+          "title": "Meta's AI Storage Blueprint at Scale",
+          "url": "https://engineering.fb.com/2026/07/01/data-infrastructure/metas-ai-storage-blueprint-at-scale/",
+          "readingTime": "18 min read",
+          "tags": [
+            "ai-infrastructure",
+            "distributed-storage",
+            "gpu-utilization",
+            "architecture"
+          ],
+          "summary": "Meta explains how AI training and research workloads changed the economics of its large-scale BLOB storage platform. The redesign flattens fragmented metadata into a unified schema backed by ZippyDB, removes a dataplane proxy in favor of direct client-to-storage streaming, and deploys regional BLOB services near GPU clusters. These choices trade centralized mediation and thin clients for lower lookup overhead, less network indirection, and locality.",
+          "whyRead": "Learn to trace storage architecture back to the end-to-end objective: GPU utilization and iteration speed, not merely storage QPS. Ask when removing a proxy improves efficiency enough to justify smarter clients, and how metadata lookup complexity, data locality, and regional failure domains interact. The reusable move is to revisit architectural layers when the dominant workload and its cost function change."
+        }
+      ]
+    },
+    {
       "id": "2026-11-08",
       "label": "November 8, 2026",
       "articles": [
