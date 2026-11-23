@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-11-22",
+      "label": "November 22, 2026",
+      "articles": [
+        {
+          "company": "Meta Engineering",
+          "title": "How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models",
+          "url": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/",
+          "readingTime": "18 min read",
+          "tags": [
+            "ai-agents",
+            "production-ml",
+            "experiment-orchestration",
+            "evaluation"
+          ],
+          "summary": "Meta explains how AI agents propagate proven ML techniques across a heterogeneous fleet of ads-ranking models. A template-driven base standardizes deterministic adaptations; agents then discover high-value technique/model pairs, generalize changes, run and debug multi-day training experiments, prioritize constrained GPU capacity, and prepare validated launches. Stage-specific evaluation uses discovery precision/recall, scaled-down and full-size training gates, offline metrics and online A/B tests. Meta reports agents handle over 60% of propagation and engineers can manage roughly 3x more adaptations.",
+          "whyRead": "Build the intuition to standardize the repeatable parts of a workflow before adding agent autonomy. Partition long-running agent work into discovery, generalization, and adoption, each with measurable artifacts and independent validation gates. Understand why recall matters early, why compute-budget-aware search beats indiscriminate experimentation, and how humans can supervise decisions rather than every step without surrendering correctness."
+        },
+        {
+          "company": "Meta Engineering",
+          "title": "How We Built TLX: A Hardware-Native GPU Compiler for Production ML at Scale",
+          "url": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+          "readingTime": "24 min read",
+          "tags": [
+            "ai-infrastructure",
+            "gpu-kernels",
+            "compiler-design",
+            "performance"
+          ],
+          "summary": "Meta introduces TLX, a Triton extension exposing explicit warp-group and cluster orchestration between CUDA's fine-grained control and Triton's high-level tensor programming. Producer/consumer warp groups overlap asynchronous memory movement and tensor-core computation with barriers, while optional layouts preserve fusion and iteration speed. Production examples include recommendation training and inference and distributed MoE grouped GEMM for LLM pretraining; one H100 kernel achieved a 4x speedup, illustrating workload-driven rather than benchmark-only optimization.",
+          "whyRead": "Develop the intuition that the right abstraction boundary changes when hardware and workloads evolve. Rather than rewrite everything in a low-level DSL, expose explicit control only for the synchronization and data-movement structures the compiler cannot infer well. Trace end-to-end bottlenecks back to avoidable memory traffic and pipeline stalls, and evaluate optimizations by fleet-level developer velocity, correctness and sustained production performance—not isolated kernel peak throughput."
+        }
+      ]
+    },
+    {
       "id": "2026-11-15",
       "label": "November 15, 2026",
       "articles": [
