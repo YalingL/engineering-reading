@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-11-29",
+      "label": "November 29, 2026",
+      "articles": [
+        {
+          "company": "USENIX NSDI 2026",
+          "title": "Agentix: An Efficient Serving Engine for LLM Agents as General Programs",
+          "url": "https://www.usenix.org/conference/nsdi26/presentation/luo",
+          "readingTime": "30 min read",
+          "tags": [
+            "ai-infrastructure",
+            "llm-serving",
+            "scheduling",
+            "ai-agents"
+          ],
+          "summary": "Agentix intercepts LLM calls from agent programs and supplies program-level context to inference schedulers. Its scheduling algorithms use previously completed calls to prioritize and preempt work in single-threaded and distributed programs. The paper reports 4–15x program throughput at matched latency across evaluated agent workloads relative to existing serving systems.",
+          "whyRead": "Learn to align the scheduling unit with the user-visible objective rather than an individual RPC. Reason about how program-level context changes prioritization, and weigh the benefit of cross-request coordination against extra coupling and state. Evaluate whole-workflow completion time and throughput rather than assuming that improving individual inference calls optimizes the entire program."
+        },
+        {
+          "company": "Marc Brooker",
+          "title": "Traffic mix matters",
+          "url": "https://www.brooker.co.za/blog/2026/11/18/workload-mix.html",
+          "readingTime": "8 min read",
+          "tags": [
+            "distributed-systems",
+            "performance",
+            "load-testing",
+            "workload-modeling"
+          ],
+          "summary": "Inspired by a Microsoft 365 incident report, Brooker uses two interactive simulations to show how key-access skew changes performance. With lock contention and a bounded worker pool, skew reduces throughput; with an LRU cache backed by slower storage, skew can improve throughput. Identical request volumes can therefore produce radically different capacity results.",
+          "whyRead": "Build the habit of modeling workload distributions rather than only aggregate QPS. Identify which architectural mechanisms amplify or benefit from skew, then test hot keys, cache locality and concurrency limits independently. Prefer predictable performance across plausible traffic mixes when the cost of achieving it is justified, and treat benchmark results as conditional on their workload assumptions."
+        }
+      ]
+    },
+    {
       "id": "2026-11-22",
       "label": "November 22, 2026",
       "articles": [
