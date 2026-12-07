@@ -1,6 +1,40 @@
 {
   "weeks": [
     {
+      "id": "2026-12-06",
+      "label": "December 6, 2026",
+      "articles": [
+        {
+          "company": "Databricks",
+          "title": "How we ship terabyte LLM models 50x faster",
+          "url": "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster",
+          "readingTime": "6 min read",
+          "tags": [
+            "ai-infrastructure",
+            "networking",
+            "performance",
+            "model-delivery"
+          ],
+          "summary": "Databricks traced slow model distribution to a shared HTTP/2 connection-level flow-control limit rather than saturated hardware. Independent connections, concurrent file replication, larger chunks and window tuning lifted upload throughput from roughly 15 to 600–800 MB/s. A 1.56 TB model now uploads in 32 minutes and reaches all regions in about three hours.",
+          "whyRead": "Learn to distinguish logical concurrency from independent physical capacity. Isolate each stage, measure per-connection throughput and reason about in-flight bytes versus round-trip time before buying bandwidth. Revisit protocol defaults when workload shape changes, and account for connection overhead and the next bottleneck rather than treating HTTP/1.1 as universally faster."
+        },
+        {
+          "company": "Databricks Engineering",
+          "title": "Incremental rewind with Spark Declarative Pipelines",
+          "url": "https://www.databricks.com/blog/incremental-rewind-spark-declarative-pipelines",
+          "readingTime": "9 min read",
+          "tags": [
+            "distributed-systems",
+            "stream-processing",
+            "recovery",
+            "correctness"
+          ],
+          "summary": "Spark Declarative Pipelines introduces coordinated recovery across tables and streaming execution state. Graph-consistent rewind points, checkpoint retention, control batches and replay filtering let dependent flows recover without manually reconstructing backfills. Archived source metadata enables replay even when original file notifications are gone. The feature is in beta.",
+          "whyRead": "Build the intuition that restoring outputs is insufficient when producers retain progress and intermediate state. Define recovery boundaries across the dependency graph, preserve replayable inputs and coordinate checkpoints with downstream effects. Evaluate retention costs, duplicate prevention and external side effects before promising end-to-end rollback."
+        }
+      ]
+    },
+    {
       "id": "2026-11-29",
       "label": "November 29, 2026",
       "articles": [
